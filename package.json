@@ -1,0 +1,20 @@
+{
+  "name": "patitas-motor",
+  "version": "1.0.0",
+  "description": "",
+  "homepage": "https://github.com/yulianadurangoh/patitas-motor#readme",
+  "bugs": {
+    "url": "https://github.com/yulianadurangoh/patitas-motor/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/yulianadurangoh/patitas-motor.git"
+  },
+  "license": "ISC",
+  "author": "Yuliana Durango",
+  "type": "commonjs",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  }
+}
