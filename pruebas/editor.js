@@ -1,5 +1,5 @@
-import Editor from "../src/Editor.js";
-import Pila from "../src/Pila.js";
+import Editor from "../src/dominio/Editor.js";
+import Pila from "../src/estructuras/Pila.js";
 
 let fallos = 0;
 function esperar(descripcion, obtenido, esperado) {

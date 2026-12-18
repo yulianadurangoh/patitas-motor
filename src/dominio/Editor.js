@@ -1,5 +1,5 @@
 import RegistroClinico from "./RegistroClinico.js";
-import Pila from "./Pila.js";
+import Pila from "../estructuras/Pila.js";
 
 class Editor extends RegistroClinico {
   constructor() {

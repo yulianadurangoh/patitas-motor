@@ -1,4 +1,4 @@
-import RegistroClinico from "./RegistroClinico.js";
+import RegistroClinico from "./dominio/RegistroClinico.js";
 import { atenciones } from "./datos.js";
 
 const registro = new RegistroClinico();

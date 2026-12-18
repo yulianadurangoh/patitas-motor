@@ -1,6 +1,6 @@
-import { registrarLlegada, atenderSiguiente, hayEnEspera } from "../src/recepcion.js";
+import { registrarLlegada, atenderSiguiente, hayEnEspera } from "../src/dominio/Recepcion.js";
 import { turnos } from "../src/datos.js";
-import Editor from "../src/Editor.js";
+import Editor from "../src/dominio/Editor.js";
 
 const DURACION = 20;
 const MASCOTA_CON_ERROR = "Simón";

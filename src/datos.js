@@ -19,3 +19,23 @@ export const turnos = [
   { hora: "8:40", mascota: "Nala", tipo: "General", motivo: "Desparasitación" },
   { hora: "9:00", mascota: "Rocky", tipo: "Urgencia", motivo: "Dificultad para respirar" },
 ];
+
+export const servicios = [
+  { padre: "Patitas", nombre: "Consultas" },
+  { padre: "Consultas", nombre: "Consulta general", precio: 50000 },
+  { padre: "Consultas", nombre: "Consulta de urgencia", precio: 120000 },
+  { padre: "Patitas", nombre: "Prevención" },
+  { padre: "Prevención", nombre: "Paquete cachorro", descuento: 0.1 },
+  { padre: "Paquete cachorro", nombre: "Vacuna anual", precio: 85000 },
+  { padre: "Paquete cachorro", nombre: "Desparasitación", precio: 35000 },
+  { padre: "Paquete cachorro", nombre: "Control de peso", precio: 40000 },
+  { padre: "Patitas", nombre: "Cirugía" },
+  { padre: "Cirugía", nombre: "Paquete esterilización", descuento: 0.15 },
+  { padre: "Paquete esterilización", nombre: "Esterilización", precio: 280000 },
+  { padre: "Paquete esterilización", nombre: "Control posquirúrgico", precio: 30000 },
+  { padre: "Paquete esterilización", nombre: "Retiro de puntos", precio: 20000 },
+  { padre: "Patitas", nombre: "Estética" },
+  { padre: "Estética", nombre: "Baño", precio: 45000 },
+  { padre: "Estética", nombre: "Corte de uñas", precio: 20000 },
+  { padre: "Estética", nombre: "Limpieza dental", precio: 150000 },
+];

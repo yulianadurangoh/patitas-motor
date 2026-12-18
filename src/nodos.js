@@ -1,4 +1,4 @@
-import Nodo from "./Nodo.js";
+import Nodo from "./estructuras/Nodo.js";
 
 const lola = [
   { fecha: "02/02", motivo: "Vacunación anual", veterinario: "Dra. Ríos", costo: 85000 },

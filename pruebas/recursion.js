@@ -1,4 +1,4 @@
-import ListaEnlazada from "../src/ListaEnlanzada.js";
+import ListaEnlazada from "../src/estructuras/ListaEnlazada.js";
 import { atenciones } from "../src/datos.js";
 
 const mascotas = ["Lola", "Toby", "Mía"];

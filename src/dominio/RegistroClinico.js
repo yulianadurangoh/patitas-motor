@@ -1,4 +1,4 @@
-import ListaEnlazada from "./ListaEnlanzada.js";
+import ListaEnlazada from "../estructuras/ListaEnlazada.js";
 
 class RegistroClinico {
   constructor() {

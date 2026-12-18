@@ -1,4 +1,4 @@
-import Cola from "./Cola.js";
+import Cola from "../estructuras/Cola.js";
 
 const urgencias = new Cola();
 const general = new Cola();

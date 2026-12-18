@@ -126,6 +126,7 @@ n es la cantidad de elementos de la estructura.
 | Cola (urgencias y general) | FIFO | Turnos de espera en recepción | encolar O(1), desencolar O(1), verFrente O(1) |
 | Pila (deshacer y rehacer) | LIFO | Acciones del Editor para revertir y repetir | apilar O(1), desapilar O(1), verTope O(1) |
 | RegistroClinico | Secuencial (Map de listas) | Historiales indexados por mascota | registrarAtencion O(1), obtenerHistorial O(1) |
+| Catalogo | Jerárquica (árbol con hijos en ListaEnlazada) | Servicios, rutas y precio de paquete | buscar O(h), precio O(h), consultar O(h) |
 | Editor | LIFO (dos pilas sobre RegistroClinico) | Agregar y eliminar atenciones con deshacer y rehacer | agregar O(1), eliminar O(n), deshacer O(n), rehacer O(n) |
 
 ## Simulación de la mañana
