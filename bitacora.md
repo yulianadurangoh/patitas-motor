@@ -54,3 +54,25 @@ n es la cantidad de nodos de la lista.
 ## Por qué eliminar la cola requiere recorrer la lista
 
 - Cada nodo solo conoce al siguiente, no al anterior.Para quitar la cola el penúltimo nodo debe apuntar a null y la cola debe pasar a ser ese nodo, la cola no sabe quién es su anterior, así que la única forma de encontrarlo es empezar en la cabeza y avanzar hasta el penúltimo.
+
+## Cola de turnos: Cola enlazada vs arreglo (push/shift)
+
+### Medición
+
+| Implementación | Encolar 100.000 | Desencolar 100.000 |
+|---|---|---|
+| Cola enlazada | 5,88 ms | 1,05 ms |
+| Arreglo (push / shift) | 1,99 ms | 630,52 ms |
+
+### Complejidad
+
+| Operación | Cola enlazada | Arreglo |
+|---|---|---|
+| encolar | O(1) | push: O(1) amortizado |
+| desencolar | O(1) | shift: O(n) |
+| ver frente | O(1) | O(1) (arr[0]) |
+| tamaño | O(1) | O(1) |
+
+### Por qué difieren
+
+Encolar es algo más lento en la lista porque crea un objeto `Nodo` por turno; el arreglo solo escribe en memoria contigua. Es un costo constante, no cambia la complejidad.
