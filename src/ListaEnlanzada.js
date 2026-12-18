@@ -57,6 +57,31 @@ class listaEnlazada {
   obtenerTamanio() {
     return this.tamanio;
   }
+
+  buscar(condicion) {
+    let actual = this.cabeza;
+    while (actual) {
+      if (condicion(actual.dato)) return actual.dato;
+      actual = actual.siguiente;
+    }
+    return null;
+  }
+
+  insertarDespuesDe(condicion, dato) {
+    let actual = this.cabeza;
+    while (actual) {
+      if (condicion(actual.dato)) {
+        const nuevoNodo = new Nodo(dato);
+        nuevoNodo.siguiente = actual.siguiente;
+        actual.siguiente = nuevoNodo;
+        if (actual === this.cola) this.cola = nuevoNodo;
+        this.tamanio++;
+        return true;
+      }
+      actual = actual.siguiente;
+    }
+    return false;
+  }
 }
 
 export default listaEnlazada;

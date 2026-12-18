@@ -23,3 +23,13 @@ console.log("Tamaño de la lista:", lista.obtenerTamanio());
 
 const arreglo = lista.aArreglo();
 console.log("Arreglo de datos:", arreglo);
+
+const busqueda = lista.buscar((dato) => dato.motivo === "Control de peso")
+console.log("Resultado de la búsqueda:", busqueda);
+
+lista.insertarDespuesDe((dato) => dato.motivo === "Control de peso", { fecha: "30/06", motivo: "Vacunación adicional", veterinario: "Dra. Ríos", costo: 90000 });
+
+console.log("Lista después de insertar después de 'Control de peso':");
+lista.recorrer((dato) => {
+  console.log(dato.motivo);
+});
