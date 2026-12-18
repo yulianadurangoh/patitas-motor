@@ -115,3 +115,22 @@ Editor extiende RegistroClinico y usa dos pilas: pilaDeshacer y pilaRehacer. Cad
 | 7. agregar C | A, B, C | agregar C, agregar B, agregar A | vacía |
 | 8. rehacer | A, B, C | agregar C, agregar B, agregar A | vacía |
 
+
+## Resumen de estructuras del motor
+
+n es la cantidad de elementos de la estructura.
+
+| Estructura | Principio | Uso en Patitas | Complejidad de operaciones principales |
+|---|---|---|---|
+| ListaEnlazada | Secuencial | Historial de atenciones de cada mascota | agregarAlFinal O(1), agregarAlInicio O(1), buscar O(n), eliminar O(n), recorrer O(n) |
+| Cola (urgencias y general) | FIFO | Turnos de espera en recepción | encolar O(1), desencolar O(1), verFrente O(1) |
+| Pila (deshacer y rehacer) | LIFO | Acciones del Editor para revertir y repetir | apilar O(1), desapilar O(1), verTope O(1) |
+| RegistroClinico | Secuencial (Map de listas) | Historiales indexados por mascota | registrarAtencion O(1), obtenerHistorial O(1) |
+| Editor | LIFO (dos pilas sobre RegistroClinico) | Agregar y eliminar atenciones con deshacer y rehacer | agregar O(1), eliminar O(n), deshacer O(n), rehacer O(n) |
+
+## Simulación de la mañana
+
+- Cada atención terminada se registra en el historial de la mascota con Editor.agregar.
+- Error simulado: la atención de Simón se registra en Max, se detecta al comparar la mascota de la atención con el historial, se corrige con deshacer y se registra de nuevo en Simón.
+- Validación: si se llama al siguiente con la sala vacía, se muestra un mensaje y se devuelve null sin lanzar error.
+- Al final se imprime el reporte (orden, llegada, inicio, fin y espera) y el historial de cada mascota.
