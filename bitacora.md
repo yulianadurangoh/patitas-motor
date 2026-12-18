@@ -134,3 +134,26 @@ n es la cantidad de elementos de la estructura.
 - Error simulado: la atención de Simón se registra en Max, se detecta al comparar la mascota de la atención con el historial, se corrige con deshacer y se registra de nuevo en Simón.
 - Validación: si se llama al siguiente con la sala vacía, se muestra un mensaje y se devuelve null sin lanzar error.
 - Al final se imprime el reporte (orden, llegada, inicio, fin y espera) y el historial de cada mascota.
+
+## Traza de contarServicios sobre Cirugías
+
+Catálogo recursivo: cada categoría tiene servicios y subcategorías. contarServicios suma los servicios propios más el conteo de cada subcategoría.
+
+```
+1. contarServicios(Cirugías)
+   total = 0 (servicios vacío)
+   2. contarServicios(Esterilización)
+      total = 2 (Gata, Perra)
+      sin subcategorías → retorna 2
+   total = 0 + 2 = 2
+   3. contarServicios(Limpieza dental)
+      total = 1 (Con anestesia)
+      sin subcategorías → retorna 1
+   total = 2 + 1 = 3
+   retorna 3
+```
+
+- Caso base: categoría sin subcategorías, el for no itera y retorna solo sus servicios.
+- Pila de llamadas en el punto más profundo: contarServicios(Esterilización) sobre contarServicios(Cirugías), 2 llamadas.
+- Luego se desapila Esterilización, se apila Limpieza dental y se desapila; Cirugías retorna 3.
+- Resultado: 3 servicios.
