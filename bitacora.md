@@ -157,3 +157,17 @@ Catálogo recursivo: cada categoría tiene servicios y subcategorías. contarSer
 - Pila de llamadas en el punto más profundo: contarServicios(Esterilización) sobre contarServicios(Cirugías), 2 llamadas.
 - Luego se desapila Esterilización, se apila Limpieza dental y se desapila; Cirugías retorna 3.
 - Resultado: 3 servicios.
+
+## Errores comunes en precioPaquete
+
+el error comun es aplicar el 0.9 dentro de cada llamada recursiva.
+
+| Llamada | Cálculo | Resultado |
+|---|---|---|
+| Esterilización | (280000 + 350000) * 0.9 | 567000 |
+| Limpieza dental | 150000 * 0.9 | 135000 |
+| Cirugías | (0 + 567000 + 135000) * 0.9 | 631800 |
+
+- Correcto: 780000 * 0.9 = 702000.
+- Con el error: 631800, es decir 18,9 % de descuento en lugar de 10 %.
+- cada servicio se descuenta una vez por cada nivel que atraviesa (0.9 elevado a la profundidad), por lo que el descuento crece con la profundidad del árbol.
