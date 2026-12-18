@@ -171,3 +171,62 @@ el error comun es aplicar el 0.9 dentro de cada llamada recursiva.
 - Correcto: 780000 * 0.9 = 702000.
 - Con el error: 631800, es decir 18,9 % de descuento en lugar de 10 %.
 - cada servicio se descuenta una vez por cada nivel que atraviesa (0.9 elevado a la profundidad), por lo que el descuento crece con la profundidad del árbol.
+## Recursión sobre la lista enlazada
+
+Cada método recursivo usa un auxiliar que recibe un nodo.
+
+### imprimirAlReves
+
+```js
+_imprimirDesde(nodo) {
+  if (!nodo) return;
+  this._imprimirDesde(nodo.siguiente);
+  console.log(nodo.dato);
+}
+```
+
+- La lista solo tiene enlaces hacia adelante, no se puede caminar hacia atrás.
+- La llamada al siguiente va antes de imprimir, así que cada nodo queda pendiente en la pila de llamadas.
+- Al llegar a null las llamadas retornan en orden inverso: la última en entrar (la atención más reciente) se imprime primero.
+- Es comportamiento LIFO. Lo hace la pila de llamadas, sin arreglo ni Pila explícita.
+
+### Verificación
+
+Con Lola (3 atenciones), Toby (3) y Mía (2), cada método recursivo da el mismo resultado que su versión iterativa.
+
+| Mascota | Tamaño | Costo total | Buscar | Buscar sin resultado | Al revés |
+|---|---|---|---|---|---|
+| Lola | igual | 275000 | igual | null en ambas | igual |
+| Toby | igual | 265000 | igual | null en ambas | igual |
+| Mía | igual | 280000 | igual | null en ambas | igual |
+
+### 100.000 atenciones
+
+- Iterativa: cuenta los 100.000 nodos sin problema.
+- Recursiva: RangeError, Maximum call stack size exceeded.
+- Profundidad máxima de pila medida en Node 22: unas 7.800 llamadas. Con 5.000 nodos funciona, con 10.000 falla.
+- Cada nodo deja un marco pendiente hasta que vuelve la llamada más profunda. n nodos son n marcos a la vez, memoria O(n).
+- La pila es mucho más pequeña que el heap: la lista cabe en memoria, la pila no.
+- JavaScript no optimiza llamadas de cola, un acumulador no lo evita.
+
+### Complejidad
+
+n es la cantidad de nodos.
+
+| Operación | Iterativa tiempo | Iterativa memoria | Recursiva tiempo | Recursiva memoria |
+|---|---|---|---|---|
+| Tamaño | O(1) con contador, O(n) recorriendo | O(1) | O(n) | O(n) |
+| Costo total | O(n) | O(1) | O(n) | O(n) |
+| Buscar | O(n) | O(1) | O(n) | O(n) |
+| Imprimir al revés | O(n) | O(n), requiere arreglo o pila | O(n) | O(n), pila de llamadas |
+
+### Versión oficial
+
+| Operación | Oficial | Razón |
+|---|---|---|
+| Tamaño | obtenerTamanio | O(1), sin depender de la pila |
+| Costo total | Iterativa | Mismo tiempo, O(1) de memoria, no se desborda |
+| Buscar | Iterativa | La recursiva no gana nada y falla desde unos 10.000 nodos |
+| Imprimir al revés | Recursiva | Evita arreglo y pila explícita. Un historial por mascota es corto |
+
+Si un historial pasara de unos miles de atenciones, imprimirAlReves debe pasar a iterativa con arreglo.

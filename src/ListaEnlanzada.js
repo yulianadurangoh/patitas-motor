@@ -130,6 +130,44 @@ class listaEnlazada {
     this.tamanio--;
     return nodo.dato;
   }
+
+  tamanioRecursivo() {
+    return this._contarNodos(this.cabeza);
+  }
+
+  _contarNodos(nodo) {
+    if (!nodo) return 0;
+    return 1 + this._contarNodos(nodo.siguiente);
+  }
+
+  costoTotalRecursivo() {
+    return this._sumarCostos(this.cabeza);
+  }
+
+  _sumarCostos(nodo) {
+    if (!nodo) return 0;
+    return nodo.dato.costo + this._sumarCostos(nodo.siguiente);
+  }
+
+  buscarRecursivo(condicion) {
+    return this._buscarDesde(this.cabeza, condicion);
+  }
+
+  _buscarDesde(nodo, condicion) {
+    if (!nodo) return null;
+    if (condicion(nodo.dato)) return nodo.dato;
+    return this._buscarDesde(nodo.siguiente, condicion);
+  }
+
+  imprimirAlReves() {
+    this._imprimirDesde(this.cabeza);
+  }
+
+  _imprimirDesde(nodo) {
+    if (!nodo) return;
+    this._imprimirDesde(nodo.siguiente);
+    console.log(nodo.dato);
+  }
 }
 
 export default listaEnlazada;
