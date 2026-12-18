@@ -75,4 +75,43 @@ n es la cantidad de nodos de la lista.
 
 ### Por qué difieren
 
-Encolar es algo más lento en la lista porque crea un objeto `Nodo` por turno; el arreglo solo escribe en memoria contigua. Es un costo constante, no cambia la complejidad.
+Encolar es algo más lento en la lista porque crea un objeto Nodo por turno; el arreglo solo escribe en memoria contigua. Es un costo constante, no cambia la complejidad.
+
+## Pila y Editor (deshacer / rehacer)
+
+### Pila: nodos o arreglo
+
+Se implementó con **nodos enlazados** (tope apunta al último elemento apilado; cada nodo apunta al anterior).
+
+- apilar y desapilar solo cambian la referencia tope: **O(1) en el peor caso**, sin copiar nada.
+- Con un arreglo (push/pop) también sería O(1), pero solo *amortizado*: cuando el arreglo se llena hay que redimensionarlo y copiarlo (O(n) esa vez).
+- Además reutiliza Nodo, igual que Cola y ListaEnlazada, y no se reserva memoria por adelantado.
+- verTope, estaVacia y tamanio son O(1) (se lee tope o el contador).
+
+### Editor
+
+Editor extiende RegistroClinico y usa dos pilas: pilaDeshacer y pilaRehacer. Cada acción es un objeto { tipo, mascota, atencion, indice, revertir, repetir }:
+
+| Acción | revertir | repetir |
+|---|---|---|
+| agregar | eliminarEn(indice) | registrarAtencion(...) |
+| eliminar | insertarEn(indice, atencion) | eliminarEn(indice) |
+
+- Se guarda el indice para que deshacer una eliminación devuelva la atención a su posición original.
+- deshacer() desapila de pilaDeshacer, ejecuta revertir y apila en pilaRehacer; rehacer() hace lo inverso.
+- Regla: agregar y eliminar (acciones nuevas) vacían pilaRehacer.
+- Complejidad: deshacer/rehacer cuestan O(n) por la lista simple (hay que recorrer hasta indice); las operaciones de pila son O(1).
+
+### Secuencia de prueba del Editor
+
+| Paso | Historial | Pila deshacer | Pila rehacer |
+|---|---|---|---|
+| 1. agregar A | A | agregar A | vacía |
+| 2. agregar B | A, B | agregar B, agregar A | vacía |
+| 3. eliminar A | B | eliminar A, agregar B, agregar A | vacía |
+| 4. deshacer | A, B | agregar B, agregar A | eliminar A |
+| 5. deshacer | A | agregar A | agregar B, eliminar A |
+| 6. rehacer | A, B | agregar B, agregar A | eliminar A |
+| 7. agregar C | A, B, C | agregar C, agregar B, agregar A | vacía |
+| 8. rehacer | A, B, C | agregar C, agregar B, agregar A | vacía |
+

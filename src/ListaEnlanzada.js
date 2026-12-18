@@ -82,6 +82,54 @@ class listaEnlazada {
     }
     return false;
   }
+
+  indiceDe(condicion) {
+    let actual = this.cabeza;
+    let indice = 0;
+    while (actual) {
+      if (condicion(actual.dato)) return indice;
+      actual = actual.siguiente;
+      indice++;
+    }
+    return -1;
+  }
+
+  insertarEn(indice, dato) {
+    if (indice < 0 || indice > this.tamanio) return false;
+    if (indice === 0) {
+      this.agregarAlInicio(dato);
+      return true;
+    }
+    if (indice === this.tamanio) {
+      this.agregarAlFinal(dato);
+      return true;
+    }
+    let anterior = this.cabeza;
+    for (let i = 0; i < indice - 1; i++) anterior = anterior.siguiente;
+    const nuevoNodo = new Nodo(dato);
+    nuevoNodo.siguiente = anterior.siguiente;
+    anterior.siguiente = nuevoNodo;
+    this.tamanio++;
+    return true;
+  }
+
+  eliminarEn(indice) {
+    if (indice < 0 || indice >= this.tamanio) return null;
+    let nodo;
+    if (indice === 0) {
+      nodo = this.cabeza;
+      this.cabeza = nodo.siguiente;
+      if (!this.cabeza) this.cola = null;
+    } else {
+      let anterior = this.cabeza;
+      for (let i = 0; i < indice - 1; i++) anterior = anterior.siguiente;
+      nodo = anterior.siguiente;
+      anterior.siguiente = nodo.siguiente;
+      if (nodo === this.cola) this.cola = anterior;
+    }
+    this.tamanio--;
+    return nodo.dato;
+  }
 }
 
 export default listaEnlazada;
